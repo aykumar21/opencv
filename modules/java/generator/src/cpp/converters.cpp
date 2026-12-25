@@ -25,6 +25,13 @@ void Mat_to_vector(Mat& mat, std::vector<_Tp>& v)
     Mat_to_vector(mat, v, traits::Type<_Tp>::value);
 }
 
+// Java MatOf* classes are N x 1 matrices, while Mat(std::vector) is 1D
+template<typename _Tp>
+void vector_to_Mat(std::vector<_Tp>& v, Mat& mat)
+{
+    mat = Mat((int)v.size(), 1, traits::Type<_Tp>::value, v.data()).clone();
+}
+
 void Mat_to_vector_int(Mat& mat, std::vector<int>& v_int)
 {
     Mat_to_vector(mat, v_int);
@@ -32,7 +39,7 @@ void Mat_to_vector_int(Mat& mat, std::vector<int>& v_int)
 
 void vector_int_to_Mat(std::vector<int>& v_int, Mat& mat)
 {
-    mat = Mat(v_int, true);
+    vector_to_Mat(v_int, mat);
 }
 
 
@@ -45,7 +52,7 @@ void Mat_to_vector_double(Mat& mat, std::vector<double>& v_double)
 
 void vector_double_to_Mat(std::vector<double>& v_double, Mat& mat)
 {
-    mat = Mat(v_double, true);
+    vector_to_Mat(v_double, mat);
 }
 
 
@@ -58,7 +65,7 @@ void Mat_to_vector_float(Mat& mat, std::vector<float>& v_float)
 
 void vector_float_to_Mat(std::vector<float>& v_float, Mat& mat)
 {
-    mat = Mat(v_float, true);
+    vector_to_Mat(v_float, mat);
 }
 
 
@@ -71,7 +78,7 @@ void Mat_to_vector_uchar(Mat& mat, std::vector<uchar>& v_uchar)
 
 void vector_uchar_to_Mat(std::vector<uchar>& v_uchar, Mat& mat)
 {
-    mat = Mat(v_uchar, true);
+    vector_to_Mat(v_uchar, mat);
 }
 
 void Mat_to_vector_char(Mat& mat, std::vector<char>& v_char)
@@ -81,7 +88,7 @@ void Mat_to_vector_char(Mat& mat, std::vector<char>& v_char)
 
 void vector_char_to_Mat(std::vector<char>& v_char, Mat& mat)
 {
-    mat = Mat(v_char, true);
+    vector_to_Mat(v_char, mat);
 }
 
 
@@ -94,7 +101,7 @@ void Mat_to_vector_Rect(Mat& mat, std::vector<Rect>& v_rect)
 
 void vector_Rect_to_Mat(std::vector<Rect>& v_rect, Mat& mat)
 {
-    mat = Mat(v_rect, true);
+    vector_to_Mat(v_rect, mat);
 }
 
 //vector_Rect2d
@@ -106,7 +113,7 @@ void Mat_to_vector_Rect2d(Mat& mat, std::vector<Rect2d>& v_rect)
 
 void vector_Rect2d_to_Mat(std::vector<Rect2d>& v_rect, Mat& mat)
 {
-    mat = Mat(v_rect, true);
+    vector_to_Mat(v_rect, mat);
 }
 
 //vector_RotatedRect
@@ -118,7 +125,7 @@ void Mat_to_vector_RotatedRect(Mat& mat, std::vector<RotatedRect>& v_rect)
 
 void vector_RotatedRect_to_Mat(std::vector<RotatedRect>& v_rect, Mat& mat)
 {
-    mat = Mat(v_rect, true);
+    vector_to_Mat(v_rect, mat);
 }
 
 //vector_Point
@@ -159,32 +166,32 @@ void Mat_to_vector_Point3d(Mat& mat, std::vector<Point3d>& v_point)
 
 void vector_Point_to_Mat(std::vector<Point>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 void vector_Point2f_to_Mat(std::vector<Point2f>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 void vector_Point2d_to_Mat(std::vector<Point2d>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 void vector_Point3i_to_Mat(std::vector<Point3i>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 void vector_Point3f_to_Mat(std::vector<Point3f>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 void vector_Point3d_to_Mat(std::vector<Point3d>& v_point, Mat& mat)
 {
-    mat = Mat(v_point, true);
+    vector_to_Mat(v_point, mat);
 }
 
 //vector_Mat
@@ -351,15 +358,15 @@ void vector_vector_Point3f_to_Mat(std::vector< std::vector< Point3f > >& vv_pt, 
 
 void vector_Vec4i_to_Mat(std::vector<Vec4i>& v_vec, Mat& mat)
 {
-    mat = Mat(v_vec, true);
+    vector_to_Mat(v_vec, mat);
 }
 
 void vector_Vec4f_to_Mat(std::vector<Vec4f>& v_vec, Mat& mat)
 {
-    mat = Mat(v_vec, true);
+    vector_to_Mat(v_vec, mat);
 }
 
 void vector_Vec6f_to_Mat(std::vector<Vec6f>& v_vec, Mat& mat)
 {
-    mat = Mat(v_vec, true);
+    vector_to_Mat(v_vec, mat);
 }
