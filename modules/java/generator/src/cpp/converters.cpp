@@ -211,11 +211,11 @@ void Mat_to_vector_Mat(cv::Mat& mat, std::vector<cv::Mat>& v_mat)
 void vector_Mat_to_Mat(std::vector<cv::Mat>& v_mat, cv::Mat& mat)
 {
     int count = (int)v_mat.size();
-    mat.create(count, 1, CV_32SC2);
+    mat.create(1, &count, CV_32SC2);
     for(int i=0; i<count; i++)
     {
         long long addr = (long long) new Mat(v_mat[i]);
-        mat.at< Vec<int, 2> >(i, 0) = Vec<int, 2>(addr>>32, addr&0xffffffff);
+        mat.at< Vec<int, 2> >(i) = Vec<int, 2>(addr>>32, addr&0xffffffff);
     }
 }
 

@@ -41,7 +41,7 @@ public class MatOfRotatedRect extends Mat {
 
     public void alloc(int elemNumber) {
         if(elemNumber>0)
-            super.create(elemNumber, 1, CvType.makeType(_depth, _channels));
+            super.create(new int[] {elemNumber}, CvType.makeType(_depth, _channels));
     }
 
     public void fromArray(RotatedRect...a) {
@@ -66,10 +66,11 @@ public class MatOfRotatedRect extends Mat {
         RotatedRect[] a = new RotatedRect[num];
         if(num == 0)
             return a;
-        float buff[] = new float[_channels];
+        float buff[] = new float[num * _channels];
+        get(0, 0, buff); //TODO: check ret val!
         for(int i=0; i<num; i++) {
-            get(i, 0, buff); //TODO: check ret val!
-            a[i] = new RotatedRect(new Point(buff[0],buff[1]),new Size(buff[2],buff[3]),buff[4]);
+            int j = _channels * i;
+            a[i] = new RotatedRect(new Point(buff[j],buff[j+1]),new Size(buff[j+2],buff[j+3]),buff[j+4]);
         }
         return a;
     }

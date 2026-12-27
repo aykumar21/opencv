@@ -191,8 +191,8 @@ public class GeometryTest extends OpenCVTestCase {
         for (int i = 0; i < NUM; i++) {
             double x = rng.nextDouble() * 100 - 50;
             double y = rng.nextDouble() * 100 - 50;
-            originalPoints.put(i, 0, x, y);
-            transformedPoints.put(i, 0, y, x);
+            originalPoints.put(0, i, x, y);
+            transformedPoints.put(0, i, y, x);
         }
 
         Mat hmg = Geometry.findHomography(originalPoints, transformedPoints);
@@ -316,8 +316,8 @@ public class GeometryTest extends OpenCVTestCase {
         for (int i = 0; i < minPnpPointsNum; i++) {
             double x = pts[i][0];
             double y = pts[i][1];
-            points2d.put(i, 0, x, y); //add(new Point(x, y));
-            points3d.put(i, 0, 0, y, x); // add(new Point3(0, y, x));
+            points2d.put(0, i, x, y); //add(new Point(x, y));
+            points3d.put(0, i, 0, y, x); // add(new Point3(0, y, x));
         }
 
         Mat rvec = new Mat();
@@ -427,8 +427,8 @@ public class GeometryTest extends OpenCVTestCase {
         for (int i = 0; i < minPnpPointsNum; i++) {
             double x = pts[i][0];
             double y = pts[i][1];
-            points2d.put(i, 0, x, y); //add(new Point(x, y));
-            points3d.put(i, 0, 0, y, x); // add(new Point3(0, y, x));
+            points2d.put(0, i, x, y); //add(new Point(x, y));
+            points3d.put(0, i, 0, y, x); // add(new Point3(0, y, x));
         }
 
         ArrayList<Mat> rvecs = new ArrayList<Mat>();
@@ -477,8 +477,8 @@ public class GeometryTest extends OpenCVTestCase {
 
         Geometry.undistortPoints(src, dst, cameraMatrix, distCoeffs);
 
-        assertEquals(src.cols(), dst.rows());
-        assertEquals(src.rows(), dst.cols());
+        assertEquals(src.rows(), dst.rows());
+        assertEquals(src.cols(), dst.cols());
         for(int i=0; i<src.toList().size(); i++) {
             //Log.d("UndistortPoints", "s="+src.get(i)+", d="+dst.get(i));
             assertTrue(src.toList().get(i).equals(dst.toList().get(i)));
@@ -544,7 +544,7 @@ public class GeometryTest extends OpenCVTestCase {
         MatOfInt expHull = new MatOfInt(
                 0, 1, 2, 3
         );
-        assertMatEqual(expHull, hull.reshape(1, (int)hull.total()), EPS);
+        assertMatEqual(expHull, hull, EPS);
     }
 
     public void testConvexHullMatMatBooleanBoolean() {
@@ -564,7 +564,7 @@ public class GeometryTest extends OpenCVTestCase {
         MatOfInt expHull = new MatOfInt(
                 3, 2, 1, 0
         );
-        assertMatEqual(expHull, hull.reshape(1, hull.cols()), EPS);
+        assertMatEqual(expHull, hull, EPS);
     }
 
     public void testConvexityDefects() {
@@ -583,7 +583,7 @@ public class GeometryTest extends OpenCVTestCase {
         MatOfInt4 convexityDefects = new MatOfInt4();
         Geometry.convexityDefects(points, hull, convexityDefects);
 
-        assertMatEqual(new MatOfInt4(3, 0, 5, 3620), convexityDefects.reshape(4, convexityDefects.cols()));
+        assertMatEqual(new MatOfInt4(3, 0, 5, 3620), convexityDefects);
     }
 
         public void testFitEllipse() {

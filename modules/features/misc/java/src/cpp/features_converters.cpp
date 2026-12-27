@@ -11,10 +11,10 @@ using namespace cv;
 void Mat_to_vector_KeyPoint(Mat& mat, std::vector<KeyPoint>& v_kp)
 {
     v_kp.clear();
-    CHECK_MAT(mat.type()==CV_32FC(7) && mat.cols==1);
-    for(int i=0; i<mat.rows; i++)
+    CHECK_MAT(mat.type()==CV_32FC(7) && (mat.cols == 1 || mat.rows == 1));
+    for(int i=0; i<(int)mat.total(); i++)
     {
-        Vec<float, 7> v = mat.at< Vec<float, 7> >(i, 0);
+        Vec<float, 7> v = mat.at< Vec<float, 7> >(i);
         KeyPoint kp(v[0], v[1], v[2], v[3], v[4], (int)v[5], (int)v[6]);
         v_kp.push_back(kp);
     }
@@ -25,11 +25,11 @@ void Mat_to_vector_KeyPoint(Mat& mat, std::vector<KeyPoint>& v_kp)
 void vector_KeyPoint_to_Mat(std::vector<KeyPoint>& v_kp, Mat& mat)
 {
     int count = (int)v_kp.size();
-    mat.create(count, 1, CV_32FC(7));
+    mat.create(1, &count, CV_32FC(7));
     for(int i=0; i<count; i++)
     {
         KeyPoint kp = v_kp[i];
-        mat.at< Vec<float, 7> >(i, 0) = Vec<float, 7>(kp.pt.x, kp.pt.y, kp.size, kp.angle, kp.response, (float)kp.octave, (float)kp.class_id);
+        mat.at< Vec<float, 7> >(i) = Vec<float, 7>(kp.pt.x, kp.pt.y, kp.size, kp.angle, kp.response, (float)kp.octave, (float)kp.class_id);
     }
 }
 
@@ -37,10 +37,10 @@ void vector_KeyPoint_to_Mat(std::vector<KeyPoint>& v_kp, Mat& mat)
 void Mat_to_vector_DMatch(Mat& mat, std::vector<DMatch>& v_dm)
 {
     v_dm.clear();
-    CHECK_MAT(mat.type()==CV_32FC4 && mat.cols==1);
-    for(int i=0; i<mat.rows; i++)
+    CHECK_MAT(mat.type()==CV_32FC4 && (mat.cols == 1 || mat.rows == 1));
+    for(int i=0; i<(int)mat.total(); i++)
     {
-        Vec<float, 4> v = mat.at< Vec<float, 4> >(i, 0);
+        Vec<float, 4> v = mat.at< Vec<float, 4> >(i);
         DMatch dm((int)v[0], (int)v[1], (int)v[2], v[3]);
         v_dm.push_back(dm);
     }
@@ -51,11 +51,11 @@ void Mat_to_vector_DMatch(Mat& mat, std::vector<DMatch>& v_dm)
 void vector_DMatch_to_Mat(std::vector<DMatch>& v_dm, Mat& mat)
 {
     int count = (int)v_dm.size();
-    mat.create(count, 1, CV_32FC4);
+    mat.create(1, &count, CV_32FC4);
     for(int i=0; i<count; i++)
     {
         DMatch dm = v_dm[i];
-        mat.at< Vec<float, 4> >(i, 0) = Vec<float, 4>((float)dm.queryIdx, (float)dm.trainIdx, (float)dm.imgIdx, dm.distance);
+        mat.at< Vec<float, 4> >(i) = Vec<float, 4>((float)dm.queryIdx, (float)dm.trainIdx, (float)dm.imgIdx, dm.distance);
     }
 }
 

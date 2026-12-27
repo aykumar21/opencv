@@ -282,7 +282,7 @@ public class ConvertersTest extends OpenCVTestCase {
         bytes.add(Byte.valueOf(value4));
 
         dst = Converters.vector_char_to_Mat(bytes);
-        truth = new Mat(4, 1, CvType.CV_8SC1);
+        truth = new Mat(new int[] {4}, CvType.CV_8SC1);
         truth.put(0, 0, 1, 2, 3, 4);
         assertMatEqual(truth, dst);
 
@@ -297,7 +297,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_DMatch_to_Mat(matches);
 
-        Mat truth = new Mat(4, 1, CvType.CV_64FC4);
+        Mat truth = new Mat(new int[] {4}, CvType.CV_64FC4);
         truth.put(0, 0, 1, 4, 4, 10, 2, 3, 5, 6, 3, 1, 8, 12, 4, 9, 5, 15);
         assertMatEqual(truth, dst, EPS);
     }
@@ -310,7 +310,7 @@ public class ConvertersTest extends OpenCVTestCase {
         inputVector.add(9.0);
 
         dst = Converters.vector_double_to_Mat(inputVector);
-        truth = new Mat(4, 1, CvType.CV_64FC1);
+        truth = new Mat(new int[] {4}, CvType.CV_64FC1);
         truth.put(0, 0, 2, 4, 3, 9);
         assertMatEqual(truth, dst, EPS);
     }
@@ -323,7 +323,7 @@ public class ConvertersTest extends OpenCVTestCase {
         inputVector.add(9.0f);
 
         dst = Converters.vector_float_to_Mat(inputVector);
-        truth = new Mat(4, 1, CvType.CV_32FC1);
+        truth = new Mat(new int[] {4}, CvType.CV_32FC1);
         truth.put(0, 0, 2, 4, 3, 9);
         assertMatEqual(truth, dst, EPS);
     }
@@ -336,7 +336,7 @@ public class ConvertersTest extends OpenCVTestCase {
         inputVector.add(9);
 
         dst = Converters.vector_int_to_Mat(inputVector);
-        truth = new Mat(4, 1, CvType.CV_32SC1);
+        truth = new Mat(new int[] {4}, CvType.CV_32SC1);
         truth.put(0, 0, 2, 4, 3, 9);
         assertMatEqual(truth, dst);
     }
@@ -347,7 +347,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_KeyPoint_to_Mat(kps);
 
-        Mat truth = new Mat(1, 1, CvType.CV_64FC(7));
+        Mat truth = new Mat(new int[] {1}, CvType.CV_64FC(7));
         truth.put(0, 0, 2, 4, 3, 9, 10, 12, 7);
 
         assertMatEqual(truth, dst, EPS);
@@ -375,7 +375,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_Point_to_Mat(points);
 
-        truth = new Mat(4, 1, CvType.CV_32SC2);
+        truth = new Mat(new int[] {4}, CvType.CV_32SC2);
         truth.put(0, 0, 2, 4, 3, 9, 10, 4, 35, 54);
         assertMatEqual(truth, dst);
     }
@@ -396,7 +396,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_Point2d_to_Mat(points);
 
-        truth = new Mat(3, 1, CvType.CV_64FC2);
+        truth = new Mat(new int[] {3}, CvType.CV_64FC2);
         truth.put(0, 0, 12.0, 4.0, 3.0, 9.0, 1.0, 2.0);
         assertMatEqual(truth, dst, EPS);
     }
@@ -409,7 +409,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_Point2f_to_Mat(points);
 
-        truth = new Mat(3, 1, CvType.CV_32FC2);
+        truth = new Mat(new int[] {3}, CvType.CV_32FC2);
         truth.put(0, 0, 2.0, 3.0, 1.0, 2.0, 1.0, 4.0);
         assertMatEqual(truth, dst, EPS);
     }
@@ -422,7 +422,7 @@ public class ConvertersTest extends OpenCVTestCase {
         points.add(new Point3(5, 11, 31));
 
         dst = Converters.vector_Point3_to_Mat(points, CvType.CV_32S);
-        truth = new Mat(4, 1, CvType.CV_32SC3);
+        truth = new Mat(new int[] {4}, CvType.CV_32SC3);
         truth.put(0, 0, 2.0, 4.0, 3.0, 5.0, 9.0, 12.0, 10.0, 14.0, 15.0, 5.0, 11.0, 31.0);
 
         assertMatEqual(truth, dst);
@@ -436,7 +436,7 @@ public class ConvertersTest extends OpenCVTestCase {
         points.add(new Point3(5.0, 11.0, 31.0));
 
         dst = Converters.vector_Point3d_to_Mat(points);
-        truth = new Mat(4, 1, CvType.CV_64FC3);
+        truth = new Mat(new int[] {4}, CvType.CV_64FC3);
         truth.put(0, 0, 2.0, 4.0, 3.0, 5.0, 9.0, 12.0, 10.0, 14.0, 15.0, 5.0, 11.0, 31.0);
         assertMatEqual(truth, dst, EPS);
     }
@@ -449,7 +449,7 @@ public class ConvertersTest extends OpenCVTestCase {
         points.add(new Point3(5.0, 11.0, 31.0));
 
         dst = Converters.vector_Point3f_to_Mat(points);
-        truth = new Mat(4, 1, CvType.CV_32FC3);
+        truth = new Mat(new int[] {4}, CvType.CV_32FC3);
         truth.put(0, 0, 2.0, 4.0, 3.0, 5.0, 9.0, 12.0, 10.0, 14.0, 15.0, 5.0, 11.0, 31.0);
         assertMatEqual(truth, dst, EPS);
     }
@@ -463,7 +463,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_Point3i_to_Mat(points);
 
-        truth = new Mat(4, 1, CvType.CV_32SC3);
+        truth = new Mat(new int[] {4}, CvType.CV_32SC3);
         truth.put(0, 0, 2, 4, 3, 5, 6, 2, 0, 4, 5, 5, 1, 3);
         assertMatEqual(truth, dst);
     }
@@ -475,7 +475,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         dst = Converters.vector_Rect_to_Mat(rectangles);
 
-        truth = new Mat(2, 1, CvType.CV_32SC4);
+        truth = new Mat(new int[] {2}, CvType.CV_32SC4);
         truth.put(0, 0, 2, 2, 5, 2, 0, 0, 6, 4);
         assertMatEqual(truth, dst);
     }
@@ -487,7 +487,7 @@ public class ConvertersTest extends OpenCVTestCase {
 
         Mat dst = Converters.vector_RotatedRect_to_Mat(rectangles);
 
-        Mat truth = new Mat(2, 1, CvType.CV_32FC(5));
+        Mat truth = new Mat(new int[] {2}, CvType.CV_32FC(5));
         truth.put(0, 0, 2, 2, 5, 2, 7,
                         0, 0, 6, 4, 3);
         assertMatEqual(truth, dst, EPS);
@@ -505,7 +505,7 @@ public class ConvertersTest extends OpenCVTestCase {
         bytes.add(Byte.valueOf(value4));
 
         dst = Converters.vector_uchar_to_Mat(bytes);
-        truth = new Mat(4, 1, CvType.CV_8UC1);
+        truth = new Mat(new int[] {4}, CvType.CV_8UC1);
         truth.put(0, 0, 1, 2, 3, 4);
         assertMatEqual(truth, dst);
     }

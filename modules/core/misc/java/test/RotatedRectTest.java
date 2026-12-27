@@ -197,8 +197,8 @@ public class RotatedRectTest extends OpenCVTestCase {
         RotatedRect a = new RotatedRect(new Point(1,2),new Size(3,4),5.678);
         RotatedRect b = new RotatedRect(new Point(9,8),new Size(7,6),5.432);
         MatOfRotatedRect m = new MatOfRotatedRect(a,b,a,b,a,b,a,b);
-        assertEquals(m.rows(), 8);
-        assertEquals(m.cols(), 1);
+        assertEquals(m.rows(), 1);
+        assertEquals(m.cols(), 8);
         assertEquals(m.type(), CvType.CV_32FC(5));
         RotatedRect[] arr = m.toArray();
         assertEquals(arr[2].angle, a.angle, EPS);

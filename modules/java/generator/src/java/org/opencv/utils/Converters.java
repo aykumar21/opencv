@@ -23,6 +23,11 @@ import org.opencv.core.KeyPoint;
 
 public class Converters {
 
+    // 1D, N x 1 and 1 x N matrices are accepted
+    private static boolean isVector(Mat m) {
+        return m.dims() <= 2 && (m.rows() == 1 || m.cols() == 1 || m.empty());
+    }
+
     public static Mat vector_Point_to_Mat(List<Point> pts) {
         return vector_Point_to_Mat(pts, CvType.CV_32S);
     }
@@ -41,7 +46,7 @@ public class Converters {
         if (count > 0) {
             switch (typeDepth) {
             case CvType.CV_32S: {
-                res = new Mat(count, 1, CvType.CV_32SC2);
+                res = new Mat(new int[] {count}, CvType.CV_32SC2);
                 int[] buff = new int[count * 2];
                 for (int i = 0; i < count; i++) {
                     Point p = pts.get(i);
@@ -53,7 +58,7 @@ public class Converters {
                 break;
 
             case CvType.CV_32F: {
-                res = new Mat(count, 1, CvType.CV_32FC2);
+                res = new Mat(new int[] {count}, CvType.CV_32FC2);
                 float[] buff = new float[count * 2];
                 for (int i = 0; i < count; i++) {
                     Point p = pts.get(i);
@@ -65,7 +70,7 @@ public class Converters {
                 break;
 
             case CvType.CV_64F: {
-                res = new Mat(count, 1, CvType.CV_64FC2);
+                res = new Mat(new int[] {count}, CvType.CV_64FC2);
                 double[] buff = new double[count * 2];
                 for (int i = 0; i < count; i++) {
                     Point p = pts.get(i);
@@ -103,7 +108,7 @@ public class Converters {
         if (count > 0) {
             switch (typeDepth) {
             case CvType.CV_32S: {
-                res = new Mat(count, 1, CvType.CV_32SC3);
+                res = new Mat(new int[] {count}, CvType.CV_32SC3);
                 int[] buff = new int[count * 3];
                 for (int i = 0; i < count; i++) {
                     Point3 p = pts.get(i);
@@ -116,7 +121,7 @@ public class Converters {
                 break;
 
             case CvType.CV_32F: {
-                res = new Mat(count, 1, CvType.CV_32FC3);
+                res = new Mat(new int[] {count}, CvType.CV_32FC3);
                 float[] buff = new float[count * 3];
                 for (int i = 0; i < count; i++) {
                     Point3 p = pts.get(i);
@@ -129,7 +134,7 @@ public class Converters {
                 break;
 
             case CvType.CV_64F: {
-                res = new Mat(count, 1, CvType.CV_64FC3);
+                res = new Mat(new int[] {count}, CvType.CV_64FC3);
                 double[] buff = new double[count * 3];
                 for (int i = 0; i < count; i++) {
                     Point3 p = pts.get(i);
@@ -161,10 +166,10 @@ public class Converters {
     public static void Mat_to_vector_Point(Mat m, List<Point> pts) {
         if (pts == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
+        int count = (int) m.total();
         int type = m.type();
-        if (m.cols() != 1)
-            throw new IllegalArgumentException("Input Mat should have one column\n" + m);
+        if (!isVector(m))
+            throw new IllegalArgumentException("Input Mat should be a vector\n" + m);
 
         pts.clear();
         if (type == CvType.CV_32SC2) {
@@ -206,10 +211,10 @@ public class Converters {
     public static void Mat_to_vector_Point3(Mat m, List<Point3> pts) {
         if (pts == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
+        int count = (int) m.total();
         int type = m.type();
-        if (m.cols() != 1)
-            throw new IllegalArgumentException("Input Mat should have one column\n" + m);
+        if (!isVector(m))
+            throw new IllegalArgumentException("Input Mat should be a vector\n" + m);
 
         pts.clear();
         if (type == CvType.CV_32SC3) {
@@ -240,7 +245,7 @@ public class Converters {
         Mat res;
         int count = (mats != null) ? mats.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32SC2);
+            res = new Mat(new int[] {count}, CvType.CV_32SC2);
             int[] buff = new int[count * 2];
             for (int i = 0; i < count; i++) {
                 long addr = mats.get(i).nativeObj;
@@ -257,10 +262,10 @@ public class Converters {
     public static void Mat_to_vector_Mat(Mat m, List<Mat> mats) {
         if (mats == null)
             throw new IllegalArgumentException("mats == null");
-        int count = m.rows();
-        if (CvType.CV_32SC2 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32SC2 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32SC2 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_32SC2 != m.type() || Mat is not a vector\n" + m);
 
         mats.clear();
         int[] buff = new int[count * 2];
@@ -275,7 +280,7 @@ public class Converters {
         Mat res;
         int count = (fs != null) ? fs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32FC1);
+            res = new Mat(new int[] {count}, CvType.CV_32FC1);
             float[] buff = new float[count];
             for (int i = 0; i < count; i++) {
                 float f = fs.get(i);
@@ -291,10 +296,10 @@ public class Converters {
     public static void Mat_to_vector_float(Mat m, List<Float> fs) {
         if (fs == null)
             throw new IllegalArgumentException("fs == null");
-        int count = m.rows();
-        if (CvType.CV_32FC1 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32FC1 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32FC1 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_32FC1 != m.type() || Mat is not a vector\n" + m);
 
         fs.clear();
         float[] buff = new float[count];
@@ -308,7 +313,7 @@ public class Converters {
         Mat res;
         int count = (bs != null) ? bs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_8UC1);
+            res = new Mat(new int[] {count}, CvType.CV_8UC1);
             byte[] buff = new byte[count];
             for (int i = 0; i < count; i++) {
                 byte b = bs.get(i);
@@ -324,10 +329,10 @@ public class Converters {
     public static void Mat_to_vector_uchar(Mat m, List<Byte> us) {
         if (us == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
-        if (CvType.CV_8UC1 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_8UC1 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_8UC1 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_8UC1 != m.type() || Mat is not a vector\n" + m);
 
         us.clear();
         byte[] buff = new byte[count];
@@ -341,7 +346,7 @@ public class Converters {
         Mat res;
         int count = (bs != null) ? bs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_8SC1);
+            res = new Mat(new int[] {count}, CvType.CV_8SC1);
             byte[] buff = new byte[count];
             for (int i = 0; i < count; i++) {
                 byte b = bs.get(i);
@@ -358,7 +363,7 @@ public class Converters {
         Mat res;
         int count = (is != null) ? is.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32SC1);
+            res = new Mat(new int[] {count}, CvType.CV_32SC1);
             int[] buff = new int[count];
             for (int i = 0; i < count; i++) {
                 int v = is.get(i);
@@ -374,10 +379,10 @@ public class Converters {
     public static void Mat_to_vector_int(Mat m, List<Integer> is) {
         if (is == null)
             throw new IllegalArgumentException("is == null");
-        int count = m.rows();
-        if (CvType.CV_32SC1 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32SC1 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32SC1 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_32SC1 != m.type() || Mat is not a vector\n" + m);
 
         is.clear();
         int[] buff = new int[count];
@@ -390,10 +395,10 @@ public class Converters {
     public static void Mat_to_vector_char(Mat m, List<Byte> bs) {
         if (bs == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
-        if (CvType.CV_8SC1 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_8SC1 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_8SC1 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_8SC1 != m.type() || Mat is not a vector\n" + m);
 
         bs.clear();
         byte[] buff = new byte[count];
@@ -407,7 +412,7 @@ public class Converters {
         Mat res;
         int count = (rs != null) ? rs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32SC4);
+            res = new Mat(new int[] {count}, CvType.CV_32SC4);
             int[] buff = new int[4 * count];
             for (int i = 0; i < count; i++) {
                 Rect r = rs.get(i);
@@ -426,10 +431,10 @@ public class Converters {
     public static void Mat_to_vector_Rect(Mat m, List<Rect> rs) {
         if (rs == null)
             throw new IllegalArgumentException("rs == null");
-        int count = m.rows();
-        if (CvType.CV_32SC4 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32SC4 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32SC4 != m.type() ||  m.rows()!=1\n" + m);
+                    "CvType.CV_32SC4 != m.type() || Mat is not a vector\n" + m);
 
         rs.clear();
         int[] buff = new int[4 * count];
@@ -443,7 +448,7 @@ public class Converters {
         Mat res;
         int count = (rs != null) ? rs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_64FC4);
+            res = new Mat(new int[] {count}, CvType.CV_64FC4);
             double[] buff = new double[4 * count];
             for (int i = 0; i < count; i++) {
                 Rect2d r = rs.get(i);
@@ -462,10 +467,10 @@ public class Converters {
     public static void Mat_to_vector_Rect2d(Mat m, List<Rect2d> rs) {
         if (rs == null)
             throw new IllegalArgumentException("rs == null");
-        int count = m.rows();
-        if (CvType.CV_64FC4 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_64FC4 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                                                         "CvType.CV_64FC4 != m.type() ||  m.rows()!=1\n" + m);
+                                                         "CvType.CV_64FC4 != m.type() || Mat is not a vector\n" + m);
 
         rs.clear();
         double[] buff = new double[4 * count];
@@ -479,7 +484,7 @@ public class Converters {
         Mat res;
         int count = (kps != null) ? kps.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_64FC(7));
+            res = new Mat(new int[] {count}, CvType.CV_64FC(7));
             double[] buff = new double[count * 7];
             for (int i = 0; i < count; i++) {
                 KeyPoint kp = kps.get(i);
@@ -501,10 +506,10 @@ public class Converters {
     public static void Mat_to_vector_KeyPoint(Mat m, List<KeyPoint> kps) {
         if (kps == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
-        if (CvType.CV_64FC(7) != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_64FC(7) != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_64FC(7) != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_64FC(7) != m.type() || Mat is not a vector\n" + m);
 
         kps.clear();
         double[] buff = new double[7 * count];
@@ -539,10 +544,10 @@ public class Converters {
             throw new IllegalArgumentException("Input Mat can't be null");
 
         vecMats.clear();
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
-            List<Mat> rowList = new ArrayList<Mat>(mi.rows());
+            List<Mat> rowList = new ArrayList<Mat>((int) mi.total());
             Mat_to_vector_Mat(mi, rowList);
             vecMats.add(rowList);
             mi.release();
@@ -570,7 +575,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
             MatOfPoint pt = new MatOfPoint(mi);
@@ -588,7 +593,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
             MatOfPoint2f pt = new MatOfPoint2f(mi);
@@ -619,7 +624,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
             MatOfPoint3f pt = new MatOfPoint3f(mi);
@@ -662,7 +667,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
             MatOfKeyPoint vkp = new MatOfKeyPoint(mi);
@@ -676,7 +681,7 @@ public class Converters {
         Mat res;
         int count = (ds != null) ? ds.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_64FC1);
+            res = new Mat(new int[] {count}, CvType.CV_64FC1);
             double[] buff = new double[count];
             for (int i = 0; i < count; i++) {
                 double v = ds.get(i);
@@ -692,10 +697,10 @@ public class Converters {
     public static void Mat_to_vector_double(Mat m, List<Double> ds) {
         if (ds == null)
             throw new IllegalArgumentException("ds == null");
-        int count = m.rows();
-        if (CvType.CV_64FC1 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_64FC1 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_64FC1 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_64FC1 != m.type() || Mat is not a vector\n" + m);
 
         ds.clear();
         double[] buff = new double[count];
@@ -709,7 +714,7 @@ public class Converters {
         Mat res;
         int count = (matches != null) ? matches.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_64FC4);
+            res = new Mat(new int[] {count}, CvType.CV_64FC4);
             double[] buff = new double[count * 4];
             for (int i = 0; i < count; i++) {
                 DMatch m = matches.get(i);
@@ -728,10 +733,10 @@ public class Converters {
     public static void Mat_to_vector_DMatch(Mat m, List<DMatch> matches) {
         if (matches == null)
             throw new IllegalArgumentException("Output List can't be null");
-        int count = m.rows();
-        if (CvType.CV_64FC4 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_64FC4 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_64FC4 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_64FC4 != m.type() || Mat is not a vector\n" + m);
 
         matches.clear();
         double[] buff = new double[4 * count];
@@ -761,7 +766,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         lvdm.clear();
         for (Mat mi : mats) {
@@ -792,7 +797,7 @@ public class Converters {
         if (m == null)
             throw new IllegalArgumentException("Input Mat can't be null");
 
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
             List<Byte> lb = new ArrayList<Byte>();
@@ -807,7 +812,7 @@ public class Converters {
         Mat res;
         int count = (rs != null) ? rs.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32FC(5));
+            res = new Mat(new int[] {count}, CvType.CV_32FC(5));
             float[] buff = new float[5 * count];
             for (int i = 0; i < count; i++) {
                 RotatedRect r = rs.get(i);
@@ -827,10 +832,10 @@ public class Converters {
     public static void Mat_to_vector_RotatedRect(Mat m, List<RotatedRect> rs) {
         if (rs == null)
             throw new IllegalArgumentException("rs == null");
-        int count = m.rows();
-        if (CvType.CV_32FC(5) != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32FC(5) != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32FC5 != m.type() ||  m.rows()!=1\n" + m);
+                    "CvType.CV_32FC5 != m.type() || Mat is not a vector\n" + m);
 
         rs.clear();
         float[] buff = new float[5 * count];
@@ -845,7 +850,7 @@ public class Converters {
         Mat res;
         int count = (matOfInts != null) ? matOfInts.size() : 0;
         if (count > 0) {
-            res = new Mat(count, 1, CvType.CV_32SC2);
+            res = new Mat(new int[] {count}, CvType.CV_32SC2);
             int[] buff = new int[count * 2];
             for (int i = 0; i < count; i++) {
                 long addr = matOfInts.get(i).nativeObj;
@@ -862,10 +867,10 @@ public class Converters {
     public static void Mat_to_vector_MatShape(Mat m, List<MatOfInt> matOfInts) {
         if (matOfInts == null)
             throw new IllegalArgumentException("matOfInts == null");
-        int count = m.rows();
-        if (CvType.CV_32SC2 != m.type() || m.cols() != 1)
+        int count = (int) m.total();
+        if (CvType.CV_32SC2 != m.type() || !isVector(m))
             throw new IllegalArgumentException(
-                    "CvType.CV_32SC2 != m.type() ||  m.cols()!=1\n" + m);
+                    "CvType.CV_32SC2 != m.type() || Mat is not a vector\n" + m);
 
         matOfInts.clear();
         int[] buff = new int[count * 2];
@@ -900,10 +905,10 @@ public class Converters {
             throw new IllegalArgumentException("Input Mat can't be null");
 
         vecMatOfInts.clear();
-        List<Mat> mats = new ArrayList<Mat>(m.rows());
+        List<Mat> mats = new ArrayList<Mat>((int) m.total());
         Mat_to_vector_Mat(m, mats);
         for (Mat mi : mats) {
-            List<MatOfInt> rowList = new ArrayList<MatOfInt>(mi.rows());
+            List<MatOfInt> rowList = new ArrayList<MatOfInt>((int) mi.total());
             Mat_to_vector_MatShape(mi, rowList);
             vecMatOfInts.add(rowList);
             mi.release();

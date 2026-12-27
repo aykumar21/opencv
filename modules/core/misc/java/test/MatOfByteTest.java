@@ -20,18 +20,18 @@ public class MatOfByteTest extends OpenCVTestCase {
         MatOfByte m1 = new MatOfByte(0, inputBytes.length, inputBytes);
         MatOfByte m2 = new MatOfByte(1, inputBytes.length - 2, inputBytes);
 
-        assertEquals(5.0, m0.size().height);
-        assertEquals(1.0, m0.size().width);
+        assertEquals(5.0, m0.size().width);
+        assertEquals(1.0, m0.size().height);
 
         assertEquals(m0.get(0, 0)[0], m1.get(0, 0)[0]);
-        assertEquals(m0.get((int) m0.size().height - 1, 0)[0], m1.get((int) m1.size().height - 1, 0)[0]);
+        assertEquals(m0.get(0, (int) m0.size().width - 1)[0], m1.get(0, (int) m1.size().width - 1)[0]);
 
-        assertEquals(3.0, m2.size().height);
-        assertEquals(1.0, m2.size().width);
+        assertEquals(3.0, m2.size().width);
+        assertEquals(1.0, m2.size().height);
 
         assertEquals(2.0, m2.get(0, 0)[0]);
-        assertEquals(3.0, m2.get(1, 0)[0]);
-        assertEquals(4.0, m2.get(2, 0)[0]);
+        assertEquals(3.0, m2.get(0, 1)[0]);
+        assertEquals(4.0, m2.get(0, 2)[0]);
     }
 
 

@@ -37,7 +37,7 @@ public class MatOfDouble extends Mat {
 
     public void alloc(int elemNumber) {
         if(elemNumber>0)
-            super.create(elemNumber, 1, CvType.makeType(_depth, _channels));
+            super.create(new int[] {elemNumber}, CvType.makeType(_depth, _channels));
     }
 
     public void fromArray(double...a) {
